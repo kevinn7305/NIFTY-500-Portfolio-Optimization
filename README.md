@@ -2,7 +2,6 @@
 
 **Multi-metric stock screening, Monte Carlo optimization and an out-of-sample test on Indian equities**
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-blue) ![Jupyter](https://img.shields.io/badge/Notebook-Jupyter-orange) ![Data](https://img.shields.io/badge/Data-Yahoo%20Finance-purple)
 
 
 📄 **Full report:** [NIFTY500_Portfolio_Optimization_Report.pdf](NIFTY500_Portfolio_Optimization_Report.pdf)
@@ -90,13 +89,9 @@ Top five by composite score:
 | Maximum Sharpe | 36.71% | 17.04% | 1.80 |
 | NIFTY 500 index | 10.64% | 14.55% | n/a |
 
-![Efficient frontier approximation](assets/efficient_frontier.png)
-
-Each dot is one random portfolio, coloured by Sharpe ratio. The NIFTY 500 sits well below the cloud. Random search is transparent and easy to audit, but 10,000 draws only *approximate* the true optimum, which is why the final test uses a proper optimizer.
+In the efficient frontier plot in the notebook, each dot is one random portfolio, coloured by Sharpe ratio, and the NIFTY 500 sits well below the cloud. Random search is transparent and easy to audit, but 10,000 draws only *approximate* the true optimum, which is why the final test uses a proper optimizer.
 
 ### 3.4 Allocation (maximum Sharpe, no weight cap)
-
-![Optimal allocation](assets/optimal_allocation.png)
 
 | Max Sharpe | Weight | Min volatility | Weight |
 |---|---|---|---|
@@ -109,8 +104,6 @@ The top three names hold 36.06% of the max-Sharpe portfolio. This concentration 
 ---
 
 ## 4. In-sample results (full 3 years)
-
-![Portfolio vs benchmark, in-sample](assets/insample_vs_benchmark.png)
 
 | Metric | Optimized portfolio | NIFTY 500 |
 |---|---|---|
@@ -138,8 +131,6 @@ To test whether the result holds on unseen data, the entire pipeline (metrics, s
 | Portfolio mechanics | Buy-and-hold, weights drift, no rebalancing |
 | Transaction costs | 10 bps on purchase and on sale |
 | Tax | Simplified 20% on positive net gain at exit (assumption, not a tax calculation) |
-
-![Out-of-sample performance](assets/out_of_sample.png)
 
 | Metric (test period) | Optimized portfolio | NIFTY 500 |
 |---|---|---|
@@ -199,12 +190,7 @@ The optimizer expected a Sharpe of 2.67 and realized 0.20. Expected return fell 
 ├── NIFTY500_Portfolio_Optimization.ipynb   # full analysis with outputs
 ├── NIFTY500_Portfolio_Optimization.pptx    # presentation slides
 ├── NIFTY500_Portfolio_Optimization_Report.pdf  # full written report
-├── requirements.txt
-└── assets/
-    ├── efficient_frontier.png
-    ├── optimal_allocation.png
-    ├── insample_vs_benchmark.png
-    └── out_of_sample.png
+└── requirements.txt
 ```
 
 ## 9. How to run
